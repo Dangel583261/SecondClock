@@ -84,3 +84,6 @@ hooks/
 
 # Ignore the sound.py file if it is a generated helper (keep it commented out)
 # sound.py
+
+artifacts/
+Output/

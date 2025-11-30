@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SecondClock.Audio/SecondClock.Audio.csproj" />
+  <Project Path="SecondClock.Core/SecondClock.Core.csproj" />
+  <Project Path="SecondClock.Wpf/SecondClock.Wpf.csproj" />
+</Solution>

@@ -1,0 +1,47 @@
+﻿<Window x:Class="SecondClock.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SecondClock.Wpf"
+        xmlns:converters="clr-namespace:SecondClock.Wpf.Converters"
+        mc:Ignorable="d"
+        Title="SecondClock" 
+        Height="150" 
+        Width="350"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="{Binding Settings.OverlaySettings.IsAlwaysOnTop}"
+        Opacity="{Binding Settings.OverlaySettings.OverlayOpacity}"
+        ResizeMode="NoResize">
+    
+    <Window.Resources>
+        <converters:VisualStateToColorConverter x:Key="VisualStateToColorConverter"/>
+    </Window.Resources>
+    
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="Settings" Command="{Binding OpenSettingsCommand}"/>
+            <Separator/>
+            <MenuItem Header="Exit" Command="{Binding ExitCommand}"/>
+        </ContextMenu>
+    </Window.ContextMenu>
+    
+    <Border Background="#CC000000" 
+            BorderBrush="#FF333333" 
+            BorderThickness="2" 
+            CornerRadius="10"
+            MouseLeftButtonDown="Border_MouseLeftButtonDown">
+        <Grid>
+            <TextBlock Text="{Binding CurrentTime}"
+                       FontFamily="Consolas"
+                       FontSize="60"
+                       FontWeight="Bold"
+                       Foreground="{Binding VisualState, Converter={StaticResource VisualStateToColorConverter}}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       TextAlignment="Center"/>
+        </Grid>
+    </Border>
+</Window>

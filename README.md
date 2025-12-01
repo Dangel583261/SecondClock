@@ -160,5 +160,4 @@ SecondClock/
 - Position locking
 - Global hotkeys
 - Multiple target profiles
-- System tray icon
 - Custom sound selection

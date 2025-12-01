@@ -15,21 +15,29 @@ SolidCompression=yes
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 PrivilegesRequired=admin
+SetupIconFile=SecondClock.Wpf\clock_icon.ico
+UninstallDisplayIcon={app}\SecondClock.Wpf.exe
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Files]
-; Published single-file self-contained output folder (adjust if you publish to a different path)
-Source: "artifacts\SecondClock\win-x64\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; Published single-file self-contained output folder
+Source: "Output\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; Include the icon explicitly
+Source: "SecondClock.Wpf\clock_icon.ico"; DestDir: "{app}"; Flags: ignoreversion
 ; Include the repository sound asset as a fallback (script placed at repository root)
 Source: "{#SourcePath}\sound.wav"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-; Shortcut - adjust the Filename to the actual published exe name if different (e.g. SecondClock.Wpf.exe)
-Name: "{group}\SecondClock"; Filename: "{app}\SecondClock.Wpf.exe"; WorkingDir: "{app}"
-Name: "{commonprograms}\SecondClock"; Filename: "{app}\SecondClock.Wpf.exe"; WorkingDir: "{app}"
+; Shortcuts with explicit icon reference
+Name: "{group}\SecondClock"; Filename: "{app}\SecondClock.Wpf.exe"; WorkingDir: "{app}"; IconFilename: "{app}\clock_icon.ico"
+Name: "{commonprograms}\SecondClock"; Filename: "{app}\SecondClock.Wpf.exe"; WorkingDir: "{app}"; IconFilename: "{app}\clock_icon.ico"
+Name: "{commondesktop}\SecondClock"; Filename: "{app}\SecondClock.Wpf.exe"; WorkingDir: "{app}"; IconFilename: "{app}\clock_icon.ico"; Tasks: desktopicon
 Name: "{group}\Uninstall SecondClock"; Filename: "{uninstallexe}"
+
+[Tasks]
+Name: "desktopicon"; Description: "Create a &desktop icon"; GroupDescription: "Additional icons:"
 
 [Run]
 ; Offer to launch the app after installation
@@ -37,5 +45,6 @@ Filename: "{app}\SecondClock.Wpf.exe"; Description: "Launch SecondClock"; Flags:
 
 ; Notes:
 ; - Compile with Inno Setup Compiler (ISCC) or use the Inno Setup GUI/wizard.
-; - If your published EXE is named differently, replace "SecondClock.exe" with the actual filename in the Icons and Run sections.
-; - This script assumes you published to: artifacts\SecondClock\win-x64
+; - Run build-release.bat first to publish to the Output folder
+; - The exe icon is embedded in SecondClock.Wpf.exe via ApplicationIcon property
+; - Shortcuts explicitly reference clock_icon.ico for proper display
